@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FFH4X V11.5</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ===== TELA DE KEY ===== -->
+  <section id="key-screen" class="screen active">
+    <div class="key-container">
+      <div class="logo">
+        <svg class="skull" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="48" fill="#1E1E1E" stroke="#FF0000" stroke-width="2"/>
+          <ellipse cx="50" cy="42" rx="24" ry="26" fill="#fff"/>
+          <circle cx="40" cy="40" r="7" fill="#000"/>
+          <circle cx="60" cy="40" r="7" fill="#000"/>
+          <path d="M40 52 L50 64 L60 52" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="44" y="62" width="12" height="4" fill="#FF0000" rx="1"/>
+        </svg>
+      </div>
+      <h1 class="key-title">FFH4X V11.5</h1>
+      <p class="key-subtitle">Digite sua chave de acesso</p>
+      <div class="key-input-group">
+        <input type="text" id="key-input" placeholder="000-0000-0000" maxlength="14" autocomplete="off" />
+      </div>
+      <button id="key-submit" class="btn btn-primary">ATIVAR CHAVE</button>
+      <p id="key-error" class="key-error"></p>
+      <p class="key-hint">Key: 000-0000-0000</p>
+    </div>
+  </section>
+
+  <!-- ===== DASHBOARD ===== -->
+  <section id="dash-screen" class="screen">
+    <!-- Header -->
+    <header class="top-bar">
+      <div class="top-left">
+        <svg class="skull-sm" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="48" fill="#1E1E1E" stroke="#FF0000" stroke-width="2"/>
+          <ellipse cx="50" cy="42" rx="24" ry="26" fill="#fff"/>
+          <circle cx="40" cy="40" r="7" fill="#000"/>
+          <circle cx="60" cy="40" r="7" fill="#000"/>
+          <path d="M40 52 L50 64 L60 52" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="44" y="62" width="12" height="4" fill="#FF0000" rx="1"/>
+        </svg>
+        <div>
+          <span class="brand">FFH4X V11.5</span>
+          <span class="brand-sub">FFH4X V11.5</span>
+        </div>
+      </div>
+      <button class="settings-btn" id="settings-btn" aria-label="Configurações">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Main -->
+    <main class="dash-content">
+      <div class="hero">
+        <svg class="skull-md" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="48" fill="#1E1E1E" stroke="#FF0000" stroke-width="2"/>
+          <ellipse cx="50" cy="42" rx="24" ry="26" fill="#fff"/>
+          <circle cx="40" cy="40" r="7" fill="#000"/>
+          <circle cx="60" cy="40" r="7" fill="#000"/>
+          <path d="M40 52 L50 64 L60 52" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="44" y="62" width="12" height="4" fill="#FF0000" rx="1"/>
+        </svg>
+        <h2>FFH4X V11.5</h2>
+        <p class="hero-sub">Conecte e abra o painel flutuante.</p>
+      </div>
+
+      <!-- Card Painel -->
+      <div class="card">
+        <div class="card-header">PAINEL FFH4X VIP V11.5</div>
+        <button class="btn btn-primary btn-block" id="ativar-btn">ATIVAR</button>
+        <button class="btn btn-outline btn-block" id="abrir-jogo-btn">ABRIR FREE FIRE</button>
+        <p class="card-footer">Flutuante ativo. Toque no ícone para expandir.</p>
+      </div>
+
+      <!-- Card Conexão -->
+      <div class="card">
+        <div class="card-header-row">
+          <span class="card-header">CONEXÃO SHIZUKU</span>
+          <button class="btn btn-outline btn-sm" id="shizuku-btn">ATIVAR</button>
+        </div>
+        <p class="card-body" id="shizuku-status">BIBLIOTECAS SHIZUKU AUSENTES. Adicione os JARs em app/libs e recompile.</p>
+      </div>
+    </main>
+
+    <!-- Snackbar -->
+    <div class="snackbar" id="snackbar">
+      <svg class="skull-xs" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="48" fill="#1E1E1E" stroke="#FF0000" stroke-width="2"/>
+        <ellipse cx="50" cy="42" rx="24" ry="26" fill="#fff"/>
+        <circle cx="40" cy="40" r="7" fill="#000"/>
+        <circle cx="60" cy="40" r="7" fill="#000"/>
+        <path d="M40 52 L50 64 L60 52" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span id="snackbar-text">Adicione as bibliotecas Shizuku em app/libs e recompile.</span>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settings-modal">
+      <div class="modal">
+        <div class="modal-header">
+          <span>CONFIGURAÇÕES</span>
+          <button class="modal-close" id="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <label class="switch-row">
+            <span>Notificações</span>
+            <span class="toggle"><input type="checkbox" checked /><span class="slider"></span></span>
+          </label>
+          <label class="switch-row">
+            <span>Som de ativação</span>
+            <span class="toggle"><input type="checkbox" /><span class="slider"></span></span>
+          </label>
+          <label class="switch-row">
+            <span>Vibração</span>
+            <span class="toggle"><input type="checkbox" checked /><span class="slider"></span></span>
+          </label>
+        </div>
+        <button class="btn btn-primary btn-block" id="logout-btn">SAIR</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
