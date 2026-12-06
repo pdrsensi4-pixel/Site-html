@@ -79,6 +79,89 @@ modal.addEventListener("click", function (e) {
   if (e.target === modal) modal.classList.remove("active");
 });
 
+// ===== Floating Panel =====
+var floatTrigger = document.getElementById("float-trigger");
+var floatPanel = document.getElementById("float-panel");
+var floatMinimize = document.getElementById("float-minimize");
+var floatClose = document.getElementById("float-close");
+var floatHeader = document.getElementById("float-header");
+var floatStatus = document.getElementById("float-status");
+
+floatTrigger.addEventListener("click", function () {
+  floatPanel.classList.add("active");
+  floatTrigger.classList.add("hidden");
+});
+
+floatClose.addEventListener("click", function () {
+  floatPanel.classList.remove("active");
+  floatTrigger.classList.remove("hidden");
+});
+
+floatMinimize.addEventListener("click", function () {
+  floatPanel.classList.remove("active");
+  floatTrigger.classList.remove("hidden");
+});
+
+// Toggle status message
+floatPanel.addEventListener("change", function (e) {
+  if (e.target.type === "checkbox") {
+    floatStatus.textContent = "COMANDO RECEBIDO PELO MÓDULO";
+    floatStatus.style.opacity = "0.5";
+    setTimeout(function () { floatStatus.style.opacity = "1"; }, 200);
+  }
+});
+
+// Drag functionality
+var dragStartX = 0, dragStartY = 0, panelStartX = 0, panelStartY = 0;
+var dragging = false;
+
+floatHeader.addEventListener("touchstart", function (e) {
+  dragging = true;
+  var touch = e.touches[0];
+  dragStartX = touch.clientX;
+  dragStartY = touch.clientY;
+  var rect = floatPanel.getBoundingClientRect();
+  panelStartX = rect.left;
+  panelStartY = rect.top;
+  floatPanel.style.right = "auto";
+  floatPanel.style.left = panelStartX + "px";
+  floatPanel.style.top = panelStartY + "px";
+});
+
+floatHeader.addEventListener("touchmove", function (e) {
+  if (!dragging) return;
+  e.preventDefault();
+  var touch = e.touches[0];
+  var dx = touch.clientX - dragStartX;
+  var dy = touch.clientY - dragStartY;
+  floatPanel.style.left = Math.max(0, Math.min(window.innerWidth - 280, panelStartX + dx)) + "px";
+  floatPanel.style.top = Math.max(0, Math.min(window.innerHeight - 100, panelStartY + dy)) + "px";
+});
+
+floatHeader.addEventListener("touchend", function () { dragging = false; });
+
+floatHeader.addEventListener("mousedown", function (e) {
+  dragging = true;
+  dragStartX = e.clientX;
+  dragStartY = e.clientY;
+  var rect = floatPanel.getBoundingClientRect();
+  panelStartX = rect.left;
+  panelStartY = rect.top;
+  floatPanel.style.right = "auto";
+  floatPanel.style.left = panelStartX + "px";
+  floatPanel.style.top = panelStartY + "px";
+});
+
+document.addEventListener("mousemove", function (e) {
+  if (!dragging) return;
+  var dx = e.clientX - dragStartX;
+  var dy = e.clientY - dragStartY;
+  floatPanel.style.left = Math.max(0, Math.min(window.innerWidth - 280, panelStartX + dx)) + "px";
+  floatPanel.style.top = Math.max(0, Math.min(window.innerHeight - 100, panelStartY + dy)) + "px";
+});
+
+document.addEventListener("mouseup", function () { dragging = false; });
+
 document.getElementById("logout-btn").addEventListener("click", function () {
   modal.classList.remove("active");
   dashScreen.classList.remove("active");

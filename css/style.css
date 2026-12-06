@@ -255,3 +255,99 @@ body {
 .toggle input:checked + .slider::before { transform: translateX(20px); }
 
 #logout-btn { margin-top: 24px; }
+
+/* ===== FLOATING PANEL ===== */
+.float-trigger {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #333;
+  border: 2px solid var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 80;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+  transition: transform 0.2s;
+}
+.float-trigger:active { transform: scale(0.9); }
+.float-trigger.hidden { display: none; }
+
+.float-panel {
+  position: fixed;
+  top: 80px;
+  right: 16px;
+  width: 280px;
+  background: rgba(51,51,51,0.95);
+  border-radius: 14px;
+  z-index: 85;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+  display: none;
+  touch-action: none;
+}
+.float-panel.active { display: block; }
+
+.float-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  cursor: move;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.float-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.float-controls { display: flex; gap: 8px; }
+.float-btn {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.float-minimize { background: #666; color: #fff; }
+.float-close { background: #B32D2D; color: #fff; }
+
+.float-body { padding: 14px; }
+
+.float-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.float-item:last-of-type { border-bottom: none; }
+.float-item-text { display: flex; flex-direction: column; gap: 2px; }
+.float-item-title { font-size: 14px; font-weight: 600; color: #fff; }
+.float-item-desc { font-size: 11px; color: var(--gray); }
+
+.float-panel .toggle { width: 36px; height: 20px; }
+.float-panel .slider::before { width: 14px; height: 14px; }
+.float-panel .toggle input:checked + .slider::before { transform: translateX(16px); }
+
+.float-status {
+  text-align: center;
+  font-size: 11px;
+  color: #fff;
+  margin-top: 12px;
+  padding: 8px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 8px;
+  letter-spacing: 0.5px;
+}
